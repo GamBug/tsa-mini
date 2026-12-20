@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TSA mini · Tư duy khoa học</title>
+<title>Khoa học THPT · Lý · Hóa · Sinh</title>
 <style>
 :root{--ink:#183438;--green:#096659;--line:#ceddd9;--mint:#def5ed;--paper:white;--gold:#fff1cd;--muted:#496366;--r:10px;--gap:16px}
 *{box-sizing:border-box}body{margin:0;background:#f2f7f6;color:var(--ink);font:16px/1.55 system-ui,sans-serif}
@@ -27,18 +27,25 @@ textarea{width:100%;height:220px}#work,#question{scroll-margin-top:85px}hr{borde
 @media(max-width:1020px){#map{grid-template-columns:repeat(10,1fr)}}
 @media(max-width:800px){.grid{display:block}header{padding:7px 10px}}
 @media(max-width:540px){#map{grid-template-columns:repeat(5,1fr)}header b span{display:none}button{padding:8px}td,th{font-size:13px}nav{padding:10px}}
+body{background:#faf6f3}header b{display:flex;gap:10px;align-items:center}
+.cat{width:45px;margin:0}textarea#reason{height:90px;display:block;margin:6px 0;resize:vertical}
+#intro{max-width:740px;margin:4vh auto 24px;border-top:5px solid #da928b}
+#intro h1{margin-top:12px}#intro p{max-width:60ch}#intro button{margin-top:10px}
+#topics{width:100%;margin:8px 0}#work{scroll-margin-top:75px}
+@media(max-width:540px){#map button{min-width:0}#result td:first-child{overflow-wrap:anywhere}#result table{table-layout:fixed}#result th:first-child{width:29%}}
 </style>
-<header><div><b>TSA mini<span>　/　Tư duy khoa học</span></b><time id="clock">30:00</time><button id="submit" class="primary">Nộp bài</button></div></header>
+<header><div><b><svg class="cat" aria-hidden="true" viewBox="0 0 22 18" shape-rendering="crispEdges"><path fill="#503746" d="M2 1h2v1h2v2h2v1h6V4h2V2h2V1h2v7h1v6h-2v2h-3v1H6v-1H3v-2H1V8h1Z"/><path fill="#ffdda8" d="M3 3h1v1h2v2h10V4h2V3h1v6h1v4h-2v2H4v-2H2V9h1Z"/><path fill="#503746" d="M6 9h2v3H6zm8 0h2v3h-2zm-4 3h2v1h-2z"/><path fill="#ed9091" d="M3 12h3v1H3zm13 0h3v1h-3zM4 5h1v2H4zm13 0h1v2h-1z"/></svg><span>Khoa học THPT</span></b><time id="clock">90:00</time><button id="submit" class="primary">Nộp bài</button></div></header>
 <main>
 <noscript>Hãy bật JavaScript để làm bài và xem lời giải.</noscript>
 <div id="result"></div>
-<nav><div class="row"><b id="progress"></b><small id="saved"></small></div><div id="map"></div>
-<small id="legend">Ô xanh là câu đã trả lời đủ • Cờ cam là câu đánh dấu • Viền đậm là câu đang xem</small></nav>
+<nav><div class="row"><b id="progress"></b><small id="saved"></small></div><details id="jump"><summary>Chuyển câu hoặc xem câu đã đánh dấu</summary><select id="topics" aria-label="Chọn chủ đề" onchange="go(+this.value)"></select><div id="map"></div>
+<small id="legend">Ô xanh là câu đã trả lời đủ • Cờ cam là câu đánh dấu • Viền đậm là câu đang xem</small></details></nav>
 <div class="grid" id="work"><article id="source"></article><article id="question"></article></div>
-<footer>Đề luyện tự biên soạn · 20 câu · 30 phút đề xuất · Số liệu mô phỏng cho bài tập.
+<footer>Đề luyện tự biên soạn · 60 câu · 90 phút đề xuất · Số liệu mô phỏng cho bài tập.
 <details><summary>Tham khảo và cách chấm</summary>
 <p><a href="https://ts.hust.edu.vn/index.php/tin-tuc/gioi-thieu-ve-ky-thi-danh-gia-tu-duy-tsa" target="_blank" rel="noopener">Đại học Bách khoa Hà Nội · Giới thiệu kỳ thi TSA</a> — phần Khoa học/Giải quyết vấn đề kéo dài 60 phút, sử dụng dữ liệu, tóm tắt nghiên cứu và các quan điểm khác nhau. Ba mức gồm tái hiện, suy luận và tư duy bậc cao.</p>
-<p>Đối chiếu thêm Cẩm nang thi Đánh giá tư duy của ĐH Bách khoa Hà Nội, chương 3, ví dụ con lắc đơn (bản PDF ngoại tuyến). Bốn chùm trong bài do người soạn lựa chọn, không giả định tỷ lệ môn cố định.</p>
+<p>Đối chiếu thêm Cẩm nang thi Đánh giá tư duy của ĐH Bách khoa Hà Nội, chương 3, ví dụ con lắc đơn (bản PDF ngoại tuyến). Bài này dùng các chủ đề ở mục 3.1 và bài tập THPT để khảo sát kiến thức, không mô phỏng tỉ lệ môn của TSA.</p>
+<p>Tài liệu Bộ GDĐT dùng để đối chiếu chủ đề và thí nghiệm · <a href="https://moet.gov.vn/content/vanban/Lists/VBPQ/Attachments/1544/vbhn-8-dmuc-tbdh-mon-vat-lythpt.pdf#page=11">Vật lí nhiệt và khí</a> · <a href="https://moet.gov.vn/content/vanban/Lists/VBDH/Attachments/3713/7mon-hoa-hoc-lop-11-ban-chinh-thuc-chot-ngay-392024signed.pdf#page=42">Cân bằng hóa học</a> · <a href="https://moet.gov.vn/content/vanban/Lists/VBPQ/Attachments/1544/vbhn-10-dmuc-tbdh-mon-sinh-thpt.pdf#page=15">Sinh học THPT</a></p>
 Chọn một, chọn nhiều, đúng/sai, kéo thả (hoặc chọn trong danh sách) và điền số. Mỗi câu chỉ tính đúng khi đúng đủ mọi ý. Gợi ý không trừ điểm. Đồng hồ tiếp tục khi đóng trang và không tự nộp khi hết giờ. Tiến độ lưu trong trình duyệt nếu được phép.</details></footer>
 </main>
 <dialog id="modal"><p id="message"></p><div class="row"><button onclick="modal.close()">Quay lại</button><button id="accept" class="primary"></button></div></dialog>
@@ -65,9 +72,9 @@ const questions=[]
 function q(k,l,title,options,key,h1,h2,need,steps,trap){
  questions.push({k,l,title,options:options.split('|'),key,h1,h2,need,steps,trap})
 }
-q(1,1,'Cốc nào chứa 144 g nước?','Cốc A|Cốc B|Cốc C|Cả B và C',1,'Tìm tên đại lượng trước khi tìm số.','Dò cột Nước rồi đọc ngược sang trái.','Cần ghép 144 g với tên cốc.','Cột nước lần lượt ghi 96, 144 và 94 g. Số thứ hai nằm trên hàng B.','B và C có cùng lượng muối nhưng khác lượng nước.')
+q(1,1,'Cốc nào chứa 144 g nước?','Cốc A|Cốc B|Cốc C|Cả B và C',1,'Tìm tên đại lượng trước khi tìm số.','Dò cột Nước rồi đọc ngược sang trái.','Tìm cốc có 144 g nước.','Cột nước lần lượt ghi 96, 144 và 94 g. Số thứ hai nằm trên hàng B.','B và C có cùng lượng muối nhưng khác lượng nước.')
 q(0,1,'Trong cốc A, chất nào là dung môi?','Muối ăn|Nước|Nước muối|Cả muối và nước',1,'Nhớ lại khi pha nước đường, chất nào làm đường tan?','Dung môi là chất dùng để hòa tan chất khác.','Cần phân biệt vai trò của hai chất trước khi trộn.','Nước hòa tan các hạt muối nên nước là dung môi. Muối là chất tan. Sản phẩm thu được gọi là dung dịch.','Tên của hỗn hợp không phải tên dung môi.')
-q(3,2,'Những nhận xét nào đúng về ba cốc ban đầu?','A và B có cùng nồng độ phần trăm.|C đậm đặc hơn B.|B và C có cùng khối lượng dung dịch.|Trộn A và B thu được dung dịch 8%.',[0,1],'Tính tổng khối lượng từng cốc, không kể vỏ.','Chia khối lượng muối cho tổng rồi nhân 100. Khi trộn, cộng riêng các khối lượng.','Cần so sánh số gam muối trên cùng 100 g dung dịch.','A có 4/100 = 4%. B có 6/150 = 4%. C có 6/100 = 6%. Vậy A ngang B, C cao hơn B. B nặng 150 g còn C chỉ 100 g. Trộn A và B có 10 g muối trong 250 g, vẫn là 4%.','Không cộng trực tiếp hai tỷ lệ phần trăm.')
+q(3,2,'Những nhận xét nào đúng về ba cốc ban đầu?','A và B có cùng nồng độ phần trăm.|C đậm đặc hơn B.|B và C có cùng khối lượng dung dịch.|Trộn A và B thu được dung dịch 8%.',[0,1],'Tính tổng khối lượng từng cốc, không kể vỏ.','Chia khối lượng muối cho tổng rồi nhân 100. Khi trộn, cộng riêng các khối lượng.','Cần so sánh số gam muối trên cùng 100 g dung dịch.','A có 4/100 = 4%. B có 6/150 = 4%. C có 6/100 = 6%. Vậy A ngang B, C cao hơn B. Dung dịch B có khối lượng 150 g, còn C chỉ 100 g. Trộn A và B có 10 g muối trong 250 g, vẫn là 4%.','Không cộng trực tiếp hai tỷ lệ phần trăm.')
 q(3,2,'Cần thêm bao nhiêu gam nước vào C để được dung dịch 4%?','g','50','Lượng muối có thay đổi khi rót thêm nước không?','Gọi tổng khối lượng mới là M. Khi đó 6/M = 0,04.','Tìm lượng nước thêm vào, biết C có 6 g muối và 94 g nước.','4% nghĩa là 4 phần trong 100 phần. Để 6 g chiếm 4%, tổng mới phải là 6 ÷ 0,04 = 150 g. Ban đầu có 6 + 94 = 100 g. Cần thêm 150 − 100 = 50 g nước.','150 g là khối lượng cuối, chưa phải lượng thêm.')
 q(3,3,'Lấy 50 g dung dịch B trộn với toàn bộ A rồi làm bay hơi 30 g nước. Nồng độ cuối là bao nhiêu phần trăm?','%','5','B đồng nhất nên phần lấy ra có cùng nồng độ với cả cốc.','Tính lượng muối trong một phần ba cốc B. Sau đó chỉ trừ phần nước mất khỏi tổng.','Cần tìm lượng muối và khối lượng dung dịch sau cô đặc.','B có 150 g nên lấy 50 g tức lấy một phần ba, mang theo 6 ÷ 3 = 2 g muối. Thêm A có 4 g muối, được 6 g trong 150 g. Sau bay hơi còn 120 g dung dịch. Tỷ lệ là 6 ÷ 120 × 100 = 5%.','Nước bay hơi nhưng 6 g muối vẫn còn nguyên.')
 q(2,1,'Ở giây thứ 6, tốc độ của xe bằng bao nhiêu?','0 m/s|2 m/s|4 m/s|6 m/s',1,'Thời gian nằm trên trục ngang.','Từ mốc 6 đi lên đường xanh rồi dóng sang trái.','Tìm độ cao của điểm ứng với t = 6 s.','Điểm này ở ngang vạch 2 trên trục tốc độ. Tức là ngay lúc đó xe có tốc độ 2 mét mỗi giây.','6 là thời gian, không phải tốc độ.')
@@ -85,7 +92,62 @@ q(0,1,'Phương trình có dạng CaCO₃ + x HCl → CaCl₂ + CO₂ + H₂O. H
 q(2,2,'Trong khoảng từ giây 10 đến giây 30, bình I thu thêm bao nhiêu mL khí?','mL','40','Đường biểu diễn lượng cộng dồn từ đầu.','Lấy số đọc lúc kết thúc trừ số đọc lúc bắt đầu khoảng xét.','Cần phần tăng thêm trong 20 giây này.','Ở 30 s đã thu 80 mL. Ở 10 s đã có 40 mL. Phần mới thu là 80 − 40 = 40 mL.','80 mL gồm cả khí đã có từ trước giây thứ 10.')
 q(2,2,'Ghép mỗi khoảng với tốc độ thu khí trung bình của bình I.','0–10 s|10–20 s|30–40 s',{list:['0 mL/s','2 mL/s','4 mL/s'],a:[2,1,0]},'mL/s là số mililít thu thêm trong một giây tính trung bình.','Từng khoảng dài 10 s. Tính mức tăng thể tích rồi chia 10.','Tìm mức tăng mỗi giây, không dùng tổng thể tích làm tốc độ.','Đoạn đầu tăng 40 − 0 = 40 mL, chia 10 được 4 mL/s. Đoạn tiếp tăng 60 − 40 = 20 mL, được 2 mL/s. Đoạn cuối tăng 80 − 80 = 0 mL, được 0 mL/s.','Đường ngang ở 80 mL nghĩa là vẫn có khí trong dụng cụ nhưng không thu thêm.')
 q(3,3,'Kết luận nào có đủ căn cứ khi so sánh hai bình?','Trong 10 s đầu, tốc độ thu khí trung bình ở II gấp 1,5 lần ở I.|Bình II sẽ thu tổng cộng 120 mL khi phản ứng hết.|Hai bình thu cùng tổng thể tích khí khi phản ứng hết.|Bình II chắc chắn kết thúc đúng ở giây 20.',[0,2],'Tách hai câu hỏi nhỏ. Khí thoát nhanh đến đâu? Có bao nhiêu chất để tạo khí?','So sánh lượng khí cùng 10 s. Sau đó xét khối lượng đá và chất nào còn dư.','Cần phân biệt tốc độ ban đầu với tổng sản phẩm cuối.','Trong 10 s đầu, II đạt 60 ÷ 10 = 6 mL/s, I đạt 40 ÷ 10 = 4 mL/s. Tỷ số là 6/4 = 1,5. Nghiền nhỏ làm tăng diện tích tiếp xúc nhưng không tăng lượng CaCO₃. Axit dư nghĩa là có nhiều hơn lượng cần thiết. Cùng lượng đá phản ứng hết nên tạo cùng lượng CO₂, cùng thể tích ở điều kiện đo đã cho.','Không nhân tổng khí với 1,5. Chỉ một mốc của II cũng không cho biết thời điểm kết thúc vì tốc độ có thể thay đổi.')
-const storage='tsa-mini-science-v1',fresh=()=>({i:0,a:{},h:{},flags:{},start:0,end:0})
+function topic(subject,name,text){groups.push([subject,name,text])}
+function ask(k,l,title,choices,key,h1,h2,steps,trap){
+ q(k,l,title,choices,key,h1,h2,'',steps,trap)
+}
+topic('Vật lý','Đẩy xe trong siêu thị','Một xe hàng cả tải nặng 20 kg. Trên sàn ngang, em đẩy xe về phía trước với lực 30 N. Khi xe đang lăn, lực cản là 10 N, ngược chiều chuyển động. Coi hai lực này không đổi trừ khi đề nói khác. N là niutơn, đơn vị đo lực.')
+ask(0,1,'Lúc xe đang lăn, trọng lực tác dụng lên xe hướng nào?','Về phía trước|Thẳng đứng xuống dưới|Về phía sau|Thẳng đứng lên trên',1,'Ai hút xe về phía mặt đất?','Nếu sàn đột ngột biến mất, xe sẽ rơi theo hướng nào?','Trái Đất hút xe xuống dưới. Mặt sàn đỡ xe bằng một lực hướng lên. Hai lực này cân bằng nhau theo phương thẳng đứng.','Hướng xe lăn không quyết định hướng trọng lực.')
+ask(1,1,'Lực nào trong đề cản xe lăn về phía trước?','10 N hướng về sau|10 N hướng lên|30 N hướng về sau|30 N hướng về trước',0,'Tìm từ chỉ chiều của lực cản.','Xe đang đi tới. Ngược chiều đó là hướng nào?','Lực cản có độ lớn 10 N và hướng ngược chiều xe lăn, tức về sau.','30 N là lực của tay đẩy.')
+ask(0,2,'Tổng hợp hai lực nằm ngang, ta được một lực hướng tới trước có độ lớn bao nhiêu niutơn?','N','20','Hai người kéo co ngược chiều thì sức kéo có cộng hết vào nhau không?','Chọn chiều tới trước là dương. Lực cản mang dấu gì?','Tay đẩy 30 N về trước, lực cản kéo lại 10 N. Hợp lực, tức lực thay thế cả hai, bằng 30 − 10 = 20 N.','Cộng độ lớn chỉ đúng khi hai lực cùng chiều.')
+ask(3,2,'Trong 2 giây tiếp theo, tốc độ xe tăng thêm bao nhiêu m/s?','m/s','2','Đại lượng nào cho biết mỗi giây tốc độ tăng bao nhiêu?','Gia tốc a bằng hợp lực chia khối lượng. Sau 2 giây, tốc độ tăng bao nhiêu lần a nếu tính theo đơn vị SI?','Hợp lực là 30 − 10 = 20 N. Chia cho 20 kg được gia tốc 1 m/s², nghĩa là mỗi giây xe nhanh thêm 1 m/s. Sau 2 giây xe nhanh thêm 2 m/s.','Đề hỏi phần tăng thêm nên không cần biết tốc độ ban đầu.')
+ask(3,3,'Khi xe đang chạy, em giảm lực đẩy xuống đúng 10 N. Lực cản vẫn là 10 N. Xe sẽ thế nào?','Dừng ngay|Chậm dần đến khi dừng|Tiếp tục đi thẳng với tốc độ cũ|Nhanh dần vì vẫn được đẩy',2,'Lúc này lực nào thắng?','Hợp lực bằng 0 làm gia tốc bằng 0. Điều đó có buộc tốc độ bằng 0 không?','Hai lực triệt tiêu nên xe không tăng hay giảm tốc. Vì xe đã lăn, nó tiếp tục đi thẳng đều theo quán tính.','Xe hàng ngoài đời chậm đi khi em buông tay vì lực cản vẫn còn.')
+topic('Sinh học','Một chiếc lá trong bình kín','Một chiếc lá còn sống được đặt trong bình kín có cảm biến CO₂. Mỗi lần đo kéo dài 10 phút, bắt đầu ở cùng nồng độ CO₂ và nhiệt độ. Chỉ có quang hợp và hô hấp làm thay đổi lượng CO₂. Số âm nghĩa là CO₂ trong không khí giảm.'+table(['Ánh sáng|Thay đổi lượng CO₂ (µmol)','Tối hoàn toàn|+6','Yếu|0','Mạnh|−12'])+'µmol là micromol, bằng một phần triệu mol. Giả sử lá hô hấp như nhau trong cả ba lần.')
+ask(0,1,'Bào quan nào trong tế bào lá chứa diệp lục để hấp thụ ánh sáng?','Nhân|Ti thể|Không bào|Lục lạp',3,'Chất nào làm phần lớn lá cây có màu xanh?','Tên bào quan này cũng gợi đến màu xanh.','Diệp lục nằm trên hệ màng bên trong lục lạp. Nó hấp thụ ánh sáng cho quang hợp.','Ti thể tham gia hô hấp tế bào.')
+ask(1,1,'Trong tối, lượng CO₂ trong không khí của bình thay đổi thế nào sau 10 phút?','Giảm 6 µmol|Tăng 6 µmol|Giữ nguyên|Tăng 12 µmol',1,'Đọc hàng đầu của bảng số liệu.','Dấu cộng mô tả khí đi vào hay rời khỏi không khí trong bình?','Ở hàng tối hoàn toàn, cảm biến ghi +6. Không khí trong bình có thêm 6 µmol CO₂.','Số đo là phần thay đổi, không phải toàn bộ khí trong bình.')
+ask(0,2,'Trong tối, quá trình nào giải thích số đo của cảm biến?','Hô hấp giải phóng CO₂|Quang hợp thải CO₂|Hô hấp hút CO₂|Lá ngừng trao đổi chất',0,'Hạt chưa có lá vẫn lấy được năng lượng bằng cách nào?','Khi phân giải đường bằng oxy, nguyên tử carbon trong đường đi đâu?','Lá vẫn cần năng lượng trong tối. Hô hấp hiếu khí phân giải đường, sử dụng oxy và thải CO₂. Không có ánh sáng, quang hợp không bù lại lượng khí này.','Cây hô hấp cả ngày lẫn đêm.')
+ask(3,2,'Một bạn thấy số 0 ở ánh sáng yếu và bảo lá đã ngừng hoạt động. Em chọn cách giải thích nào?','Cả hai quá trình đều dừng|Chỉ quang hợp diễn ra|Lá lấy vào và thải ra lượng CO₂ bằng nhau|Lá đã dùng hết CO₂ trong bình',2,'Nếu vừa rót nước vào cốc vừa để nước chảy ra, mực nước đứng yên có nghĩa gì?','Lá vẫn thải 6 µmol trong 10 phút. Muốn số đo bằng 0 thì lá phải lấy vào bao nhiêu?','Hô hấp thải 6 µmol. Quang hợp lấy đi đúng 6 µmol nên cảm biến ghi 6 − 6 = 0.','Cảm biến chỉ thấy phần chênh lệch giữa hai quá trình.')
+ask(3,3,'Ở ánh sáng mạnh, riêng quang hợp đã lấy bao nhiêu µmol CO₂ trong 10 phút?','µmol','18','Trong lúc lá lấy CO₂ vào, có quá trình nào vẫn đưa CO₂ ra không?','Gọi lượng lấy vào là x. Số đo bằng 6 − x.','Không khí nhận 6 µmol do hô hấp nhưng cuối cùng lại thiếu 12 µmol so với ban đầu. Quang hợp phải lấy cả 6 µmol mới sinh và thêm 12 µmol nữa, tổng cộng 18 µmol.','12 µmol chỉ là mức giảm quan sát được.')
+topic('Hóa học','Hai lọ dung dịch mất nhãn','Hai lọ chứa riêng dung dịch HCl và NaOH ở 25 °C. Lọ X có pH = 2, lọ Y có pH = 12. Coi cả hai chất điện li hoàn toàn, thể tích cộng được và có thể dùng nồng độ thay cho hoạt độ. Mỗi câu dùng mẫu mới.')
+ask(0,1,'Nhúng quỳ tím vào lọ X. Giấy quỳ chuyển sang màu gì?','Xanh|Đỏ|Vẫn tím|Không màu',1,'Ở 25 °C, nước trung tính có pH bao nhiêu?','pH của X nhỏ hơn 7. Quỳ tím gặp axit đổi màu thế nào?','pH = 2 cho biết X có tính axit. Trong hai chất đã cho, X là dung dịch HCl, làm đỏ quỳ tím.','Quỳ chuyển xanh trong môi trường kiềm.')
+ask(0,2,'Nồng độ ion H⁺ của X bằng bao nhiêu?','2 mol/L|0,2 mol/L|0,01 mol/L|0,02 mol/L',2,'pH là thang logarit. pH tăng một đơn vị thì nồng độ H⁺ thay đổi mấy lần?','Dùng [H⁺] = 10 mũ (−pH), tính theo mol/L.','Thay pH = 2 vào công thức, được 10⁻² = 1/100 = 0,01 mol/L. Dấu ngoặc vuông chỉ nồng độ mol, tức số mol trong một lít dung dịch.','Số 2 là số mũ sau khi đổi dấu.')
+ask(3,2,'Lấy 10 mL X, thêm nước thành 100 mL dung dịch. pH mới xấp xỉ bao nhiêu?','đơn vị pH','3','Thể tích tăng mấy lần? Số mol HCl có đổi không?','Chia 0,01 mol/L cho hệ số pha loãng rồi viết dưới dạng lũy thừa của 10.','Thể tích tăng 100/10 = 10 lần, lượng axit giữ nguyên. Nồng độ H⁺ giảm còn 0,001 = 10⁻³ mol/L, nên pH xấp xỉ 3.','Không nhân pH với 10 khi pha loãng.')
+ask(0,1,'Khi trộn X với Y, cặp ion nào trực tiếp tạo nước?','Na⁺ và Cl⁻|H⁺ và Cl⁻|Na⁺ và OH⁻|H⁺ và OH⁻',3,'Một phân tử nước có những nguyên tố nào?','Ghép một ion dương và một ion âm sao cho được H₂O.','Phản ứng trung hòa có thể viết gọn H⁺ + OH⁻ → H₂O. Hai điện tích trái dấu triệt tiêu nhau.','Na⁺ và Cl⁻ vẫn ở trong dung dịch.')
+ask(3,3,'Trộn 20 mL X với 10 mL Y. Hỗn hợp có tính gì?','Axit|Kiềm|Trung tính|Không xác định được vì thiếu khối lượng riêng',0,'Ở 25 °C, pH + pOH = 14. Từ pH của Y, em suy ra pOH nào?','[OH⁻] = 10 mũ (−pOH) mol/L. So sánh số mol hai ion theo nồng độ nhân thể tích tính bằng lít.','Y có pOH = 2 nên nồng độ OH⁻ bằng nồng độ H⁺ trong X, cùng là 0,01 mol/L. X cho 0,0002 mol H⁺ còn Y cho 0,0001 mol OH⁻. Chúng phản ứng 1 với 1 nên H⁺ còn dư, dung dịch có tính axit.','Lấy trung bình hai pH bỏ qua cả thể tích lẫn thang logarit.')
+topic('Vật lý','Ấm điện trong bếp','Trên ấm ghi 220 V – 1 000 W. Ấm hoạt động đúng định mức, công suất không đổi. Em đun 0,5 kg nước từ 20 °C đến 100 °C trong 210 giây. Nhiệt dung riêng của nước là 4 200 J/(kg·°C). Bỏ qua lượng nước bay hơi.')
+ask(0,1,'Con số 1 000 W trên ấm cho biết điều gì khi ấm đang hoạt động đúng định mức?','Ấm chứa 1 000 J|Mỗi giây ấm tiêu thụ 1 000 J điện năng|Mỗi phút ấm tiêu thụ 1 000 J|Mỗi giây nước nóng thêm 1 000 °C',1,'Oát đo công suất hay năng lượng?','Một oát bằng một jun mỗi giây.','Công suất cho biết lượng năng lượng chuyển hóa trong một đơn vị thời gian. 1 000 W = 1 000 J/s, nên mỗi giây ấm dùng 1 000 J điện năng.','Không phải toàn bộ điện năng đều truyền cho nước.')
+ask(1,1,'Lần khác, em bật ấm 3 phút 30 giây. Đồng hồ đếm được bao nhiêu giây?','s','210','Một phút có bao nhiêu giây?','Đổi riêng 3 phút rồi cộng phần giây lẻ.','Ba phút là 3 × 60 = 180 giây. Cộng 30 giây được 210 giây. Kí hiệu của giây là s.','3 phút 30 giây là 3,5 phút, không phải 3,30 phút.')
+ask(0,2,'Trong lần đun ở đề bài, ấm tiêu thụ bao nhiêu kilôjun điện năng?','kJ','210','Nếu mỗi giây dùng 1 000 J thì 210 giây dùng bao nhiêu?','Điện năng bằng công suất nhân thời gian. Một kilôjun bằng 1 000 J.','Nhân 1 000 W với 210 s được 210 000 J. Chia cho 1 000 để đổi sang kJ, được 210 kJ.','Đã biết công suất nên không nhân thêm điện áp 220 V.')
+ask(3,2,'Nước nhận được bao nhiêu kilôjun nhiệt lượng?','kJ','168','Nước nóng thêm bao nhiêu độ?','Mỗi kg nước cần 4 200 J để tăng 1 °C. Ở đây có nửa kg và nhiệt độ tăng 80 °C.','Dùng Q = mcΔT với m là khối lượng, c là nhiệt dung riêng, ΔT là độ tăng nhiệt độ. Q = 0,5 × 4 200 × (100 − 20) = 168 000 J = 168 kJ.','Dùng độ tăng nhiệt độ, không dùng nhiệt độ cuối.')
+ask(3,3,'Bao nhiêu phần trăm điện năng ấm tiêu thụ đã làm nước nóng lên?','%','80','Trong hai số 168 kJ và 210 kJ, số nào là phần có ích?','Nếu lấy phần có ích chia cho toàn bộ điện năng, tỉ số có thể lớn hơn 1 không?','Nước nhận 168 kJ trong tổng 210 kJ. Hiệu suất là 168/210 × 100% = 80%. Phần còn lại có thể làm nóng vỏ ấm và không khí.','Lấy 42 kJ hao phí chia cho tổng sẽ cho phần trăm hao phí.')
+topic('Sinh học','Vườn đậu hoa tím','Ở một giống đậu, một gene trên nhiễm sắc thể thường quy định màu hoa. Alen A quy định hoa tím, trội hoàn toàn so với alen a quy định hoa trắng. Alen là các phiên bản của cùng một gene. Cây mẹ và cây bố đều có kiểu gene Aa. Giả sử các giao tử kết hợp ngẫu nhiên, các kiểu gene sống tốt như nhau.')
+ask(0,1,'Cây nào mang alen a nhưng vẫn ra hoa tím?','AA|aa|Aa|Không có cây nào',2,'Kiểu gene nào chứa cả hai alen?','Trội hoàn toàn nghĩa là một bản A đã đủ biểu hiện màu tím.','Aa có cả A và a. A biểu hiện màu tím ngay cả khi đi cùng a. Cây AA cũng tím nhưng không có a.','Alen lặn không biểu hiện vẫn có thể truyền cho đời sau.')
+ask(0,1,'Một giao tử bình thường của cây mẹ mang gì ở gene này?','Cả A và a|Chỉ A trong mọi trường hợp|Hai bản a|Một trong hai alen A hoặc a',3,'Khi giảm phân, số bộ nhiễm sắc thể thay đổi ra sao?','Hai alen của cây mẹ phân li về các giao tử khác nhau.','Mỗi giao tử nhận một bản của gene. Cây Aa tạo hai loại giao tử mang A hoặc a, theo tỉ lệ dự kiến 1 : 1.','Aa mô tả cây mẹ lưỡng bội, không phải một giao tử.')
+ask(3,2,'Một cây con có xác suất ra hoa trắng là bao nhiêu phần trăm?','%','25','Hoa trắng cần nhận alen nào từ mỗi bên?','Xác suất nhận a từ mỗi cây là 1/2. Hai lần nhận độc lập thì nhân hay cộng?','Hoa trắng phải có kiểu gene aa. Xác suất nhận a từ cả hai bên là 1/2 × 1/2 = 1/4, bằng 25%.','Không cộng hai xác suất vì phải đồng thời nhận cả hai alen a.')
+ask(3,3,'Chọn ngẫu nhiên một cây con trong số cây hoa tím của phép lai. Theo lí thuyết, xác suất cây đó mang a là bao nhiêu?','1/4|1/2|2/3|3/4',2,'Nếu chỉ nhìn cây tím, em loại kiểu gene nào khỏi mẫu?','Viết bốn tổ hợp đồng khả năng AA, Aa, aA, aa rồi gạch tổ hợp hoa trắng.','Ba tổ hợp hoa tím còn lại là AA, Aa và aA. Trong đó hai tổ hợp có a, nên xác suất cần tìm là 2/3. Aa và aA cùng kiểu gene nhưng đến từ hai cách nhận alen.','1/2 là xác suất dị hợp khi chưa biết màu hoa.')
+ask(3,3,'Một cây tím chưa biết kiểu gene được lai với cây trắng. Đời con có ít nhất một cây trắng. Nếu không có đột biến, điều gì chắc chắn đúng?','Cây tím là AA|Cây tím là Aa|Tất cả cây con đều trắng|Cứ hai cây con sẽ có đúng một cây trắng',1,'Cây trắng con đã nhận a từ những ai?','Cây tím phải có A để ra hoa tím. Nó còn phải cho được alen nào?','Cây con aa nhận một a từ cây trắng và một a từ cây tím. Cây tím có cả A lẫn a nên là Aa.','Tỉ lệ dự kiến 1 : 1 không bắt buộc từng cặp con phải khác màu.')
+topic('Hóa học','Điều chế chất có mùi trái cây','Đun hỗn hợp trong bình kín với xúc tác axit ở nhiệt độ không đổi. Chỉ xét phản ứng thuận nghịch sau.<div class="note">CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O</div>Ban đầu có 1 mol axit axetic và 1 mol ethanol, chưa có ester hay nước. Đồ thị cho biết số milimol (mmol) ester trong bình.'+graph('Lượng ester trong bình','Thời gian (phút)','Ester (mmol)',[0,400,600,600,600],200,[0,5,10,15,20])+'Từ phút 10 hệ đã cân bằng. 1 mol = 1 000 mmol.')
+ask(0,1,'Công thức nào là của ester trong phản ứng?','CH₃COOH|C₂H₅OH|CH₃COOC₂H₅|H₂O',2,'Tìm nhóm nối giữa hai phần chứa carbon.','Trong ester này, nhóm –COO– nối CH₃ với C₂H₅.','Ghép CH₃, nhóm –COO– và C₂H₅ được CH₃COOC₂H₅, tên là ethyl acetate.','CH₃COOH có nhóm –COOH của axit carboxylic.')
+ask(2,1,'Sau 5 phút, trong bình có bao nhiêu mmol ester?','mmol','400','Mỗi khoảng chia trên trục đứng ứng với bao nhiêu mmol?','Từ mốc 5 phút, dóng lên đường biểu diễn rồi nhìn sang trái.','Điểm ở phút thứ 5 nằm trên vạch 400 mmol, tương đương 0,4 mol.','600 mmol là giá trị khi hệ đã cân bằng.')
+ask(2,2,'Từ phút 5 đến phút 10, lượng ester tăng trung bình bao nhiêu mmol mỗi phút?','mmol/phút','40','Nếu đây là đồng hồ đo quãng đường, em sẽ tìm đoạn đường đi thêm bằng cách nào?','Lấy mức tăng từ 400 lên 600 chia cho số phút của riêng đoạn này.','Trong 10 − 5 = 5 phút, lượng ester tăng 600 − 400 = 200 mmol. Chia 200 cho 5 được 40 mmol/phút.','Lấy 600 chia 10 cho trung bình từ đầu thí nghiệm.')
+ask(3,2,'Khi cân bằng, còn lại bao nhiêu mmol axit axetic?','mmol','400','Mỗi mol ester tạo thêm làm giảm bao nhiêu mol axit theo phương trình?','Đổi lượng axit ban đầu sang mmol rồi trừ lượng đã chuyển thành ester.','Bốn hệ số đều bằng 1. Có thêm 600 mmol ester nghĩa là đã tiêu thụ ròng 600 mmol axit. Từ 1 000 mmol ban đầu còn 400 mmol.','Phản ứng thuận nghịch có thể đạt cân bằng khi vẫn còn chất đầu.')
+ask(3,3,'Đường nằm ngang từ phút 10. Một bạn cho rằng các phân tử đã ngừng phản ứng. Điều gì thực sự xảy ra?','Chỉ còn phản ứng thuận|Chỉ còn phản ứng nghịch|Hai chiều đều dừng|Hai chiều vẫn diễn ra với tốc độ bằng nhau',3,'Một bể có mực nước không đổi có thể vẫn có nước chảy qua không?','Nếu mỗi giây tạo và mất cùng một lượng ester, đồ thị sẽ có hình gì?','Ở cân bằng động, ester vẫn được tạo ra và bị thủy phân trở lại. Hai tốc độ bằng nhau nên lượng ester không đổi.','Hai tốc độ bằng nhau không đòi hỏi lượng axit và ester bằng nhau.')
+topic('Vật lý','Bơm xe bị bịt kín','Một lượng khí lí tưởng được nhốt trong xi lanh có pít-tông kín. Ban đầu khí chiếm 60 mL, áp suất tuyệt đối 100 kPa, nhiệt độ 27 °C. Mỗi câu bắt đầu từ trạng thái này. Lấy nhiệt độ theo kelvin bằng nhiệt độ theo °C cộng 273. kPa là kilôpascal, đơn vị áp suất.')
+ask(0,1,'Đẩy pít-tông vào mà khí không rò ra ngoài. Đại lượng nào chắc chắn giữ nguyên?','Thể tích khí|Áp suất khí|Số phân tử khí|Khoảng cách trung bình giữa các phân tử',2,'Pít-tông làm thay đổi chỗ chứa khí hay lấy bớt khí ra?','Có phân tử nào đi qua thành xi lanh không?','Khí bị dồn vào vùng nhỏ hơn. Vì bình kín và các phân tử không biến đổi nên số phân tử giữ nguyên.','Giảm thể tích không có nghĩa là giảm lượng khí.')
+ask(1,1,'Nhiệt độ ban đầu của khí bằng bao nhiêu kelvin?','K','300','Tìm quy ước đổi nhiệt độ trong đề.','Từ °C sang K, em cần cộng hay trừ 273?','Theo quy ước của bài, 27 + 273 = 300 K. Kelvin là thang nhiệt độ tuyệt đối.','Kí hiệu kelvin là K, không kèm dấu độ.')
+ask(0,2,'Nén chậm đến 30 mL, giữ nhiệt độ không đổi. Áp suất cuối là bao nhiêu kPa?','kPa','200','Ở cùng nhiệt độ, khi thể tích giảm thì áp suất tăng hay giảm?','Định luật Boyle cho biết tích áp suất và thể tích giữ nguyên.','Gọi áp suất cuối là p. Ta có p × 30 = 100 × 60 nên p = 200 kPa. Thể tích còn một nửa, áp suất gấp đôi.','Hai thể tích cùng tính bằng mL nên tỉ số không cần đổi đơn vị.')
+ask(3,2,'Khóa pít-tông, tăng nhiệt độ lên 54 °C. Một bạn dự đoán áp suất tăng gấp đôi. Giá trị đúng gần nhất là bao nhiêu?','109 kPa|150 kPa|200 kPa|54 kPa',0,'Thang nhiệt độ nào mới dùng được trong tỉ số của định luật khí?','Thể tích không đổi nên áp suất tỉ lệ với nhiệt độ tuyệt đối. So sánh 327 K với 300 K.','54 °C ứng với 327 K. Áp suất mới là 100 × 327/300 = 109 kPa. Mức tăng chỉ là 9%.','54 gấp đôi 27 trên thang Celsius, nhưng 327 không gấp đôi 300.')
+ask(3,3,'Nén khí đến 40 mL và tăng nhiệt độ lên 127 °C. Áp suất cuối là bao nhiêu kPa?','kPa','200','Thử tưởng tượng nén ở nhiệt độ cũ rồi mới làm nóng ở thể tích mới.','Áp suất được nhân lần lượt với 60/40 và (127 + 273)/300.','Nén từ 60 xuống 40 mL ở 300 K sẽ đưa áp suất lên 100 × 60/40 = 150 kPa. Làm nóng tới 400 K ở 40 mL đưa áp suất lên 150 × 400/300 = 200 kPa. Hai bước tưởng tượng cho cùng trạng thái cuối.','Cả nén và làm nóng đều tăng áp suất trong hai bước này.')
+topic('Sinh học','Theo dõi một quần thể thỏ','Trên một đảo rộng 10 ha, nhóm nghiên cứu đếm thỏ vào đầu mỗi năm. Một hecta (ha) bằng 10 000 m². Không có thỏ ra vào đảo trừ khi câu hỏi nói khác.'+graph('Số thỏ trên đảo','Đầu năm thứ','Số thỏ (con)',[40,60,80,80,60],20,[1,2,3,4,5])+'Trong khoảng từ đầu năm 3 đến đầu năm 4 có 24 thỏ con ra đời. Số liệu chỉ mô tả các mốc đếm.')
+ask(0,1,'Nhóm nào là một quần thể sinh vật?','Mọi loài cây và thú trên đảo|Các cá thể thỏ cùng loài sống trên đảo cùng thời điểm, có khả năng sinh sản tạo thế hệ mới|Thỏ và cỏ trên đảo|Toàn bộ sinh vật và đất, nước trên đảo',1,'Các cá thể trong một quần thể có cùng loài không?','Thử phân biệt một loài với nhiều loài sống chung.','Quần thể gồm những cá thể cùng loài sống trong một khu vực, vào một thời điểm và có khả năng sinh sản tạo thế hệ mới. Nhóm thỏ thỏa mãn các điều kiện này.','Nhiều quần thể khác loài sống cùng nhau và có quan hệ với nhau tạo thành quần xã.')
+ask(2,1,'Lần đầu nhóm đếm được 80 con là đầu năm thứ mấy?','năm thứ','3','Tìm vạch 80 trên trục đứng.','Có hai điểm cùng nằm trên vạch ấy. Điểm nào nằm bên trái?','Số thỏ lần lượt là 40, 60, 80, 80, 60. Lần đầu đạt 80 là đầu năm thứ 3.','Đầu năm 4 cũng có 80 con nhưng là lần thứ hai.')
+ask(0,2,'Tính trên toàn đảo, mật độ thỏ vào đầu năm thứ 2 là bao nhiêu con/ha?','con/ha','6','Nếu chia đều số thỏ cho từng hecta thì mỗi hecta có bao nhiêu con?','Đọc số thỏ ở mốc 2 rồi chia cho diện tích đảo theo ha.','Đầu năm 2 có 60 con trên 10 ha. Mật độ trung bình là 60/10 = 6 con/ha.','Đây là giá trị trung bình. Từng hecta thực tế có thể có nhiều hoặc ít hơn 6 con.')
+ask(3,2,'Từ đầu năm 3 đến đầu năm 4 có bao nhiêu con thỏ chết?','con','24','Số thỏ không đổi. Có thể vẫn có thỏ sinh ra và chết đi không?','Số cuối bằng số đầu cộng số sinh rồi trừ số chết.','Cả hai mốc đều có 80 con. Vì đảo không có di cư, 24 con mới sinh phải bù đúng 24 con chết.','Đường ngang chỉ cho thấy tổng số không đổi giữa hai lần đếm.')
+ask(3,3,'Một bạn nói thỏ giảm vì thiếu cỏ. Bạn khác cho rằng do dịch bệnh. Chỉ dựa vào đồ thị, em có thể bảo vệ những kết luận nào?','Từ đầu năm 4 đến đầu năm 5, số thỏ giảm 25%.|Chắc chắn cỏ đã cạn.|Cần thêm số liệu về thức ăn và bệnh để phân biệt hai giả thuyết.|Trong khoảng đó chỉ có đúng 20 con chết.',[0,2],'Đồ thị ghi số thỏ hay ghi cả nguyên nhân chết?','Nếu có 5 con sinh ra và 25 con chết thì số thỏ cuối có khớp không?','Số thỏ giảm từ 80 còn 60, tức giảm 20/80 = 25%. Đồ thị không ghi lượng cỏ hay tình trạng bệnh. Có thể 5 con sinh và 25 con chết, cũng có thể 0 con sinh và 20 con chết. Cả hai đều làm giảm 20 con.','Mức giảm ròng không cho biết chính xác số chết hay nguyên nhân.')
+
+// Alternate subjects while keeping each five-question context together.
+
+const storage='tsa-mini-science-60-v1',fresh=()=>({i:0,a:{},h:{},flags:{},notes:{},before:{},start:0,end:0})
 let s=fresh()
 try{s=JSON.parse(localStorage.getItem(storage))||s}catch{}
 function save(){
@@ -108,11 +170,15 @@ function correct(i){
 }
 const count=f=>questions.filter((q,i)=>f(i,q)).length
 function overview(){
+ $('topics').innerHTML=groups.map(([subject,name],j)=>'<option value="'+5*j+'" '+(Math.floor(s.i/5)===j?'selected':'')+'>'+(5*j+1)+'–'+(5*j+5)+' · '+subject+' · '+name+'</option>').join('')
+
  $("legend").textContent=s.end?"✓ Đúng · × Sai hoặc thiếu ý · Cờ cam là câu đã đánh dấu":"Ô xanh là câu đã trả lời đủ • Cờ cam là câu đánh dấu • Viền đậm là câu đang xem"
- $('progress').textContent=s.end?'Xem lại từng câu':count(full)+'/20 câu đã trả lời'
+ $('progress').textContent=s.end?'Xem lại từng câu':count(full)+'/60 câu đã trả lời'
  $('map').innerHTML=questions.map((q,i)=>'<button aria-label="Câu '+(i+1)+(s.flags[i]?', đánh dấu':'')+'" aria-current="'+(s.i===i)+'" class="'+(s.flags[i]?'flag ':'')+(s.end?(correct(i)?'picked':'marked'):full(i)?'picked':'')+'" onclick="go('+i+')">'+(i+1)+(s.end?(correct(i)?'✓':'×'):'')+'</button>').join('')
 }
-function go(i){const same=Math.floor(s.i/5)===Math.floor(i/5);s.i=i;render();$(same&&innerWidth<=800?"question":"work").scrollIntoView()}
+function go(i){
+ $('jump').open=false
+ const same=Math.floor(s.i/5)===Math.floor(i/5);s.i=i;render();$(same&&innerWidth<=800?"question":"work").scrollIntoView()}
 function change(v,j){
  if(s.end)return
  const i=s.i,q=questions[i],a=s.a[i]||[]
@@ -123,7 +189,7 @@ function change(v,j){
 }
 function choices(q,a){
  const type=kind(q),off=s.end?' disabled':''
- if(type==='num')return '<label><input id="number" inputmode="decimal" placeholder="Nhập số" style="width:70%" oninput="change(this.value)"'+off+'> '+q.options[0]+'</label><small>Chỉ nhập số. Có thể dùng dấu phẩy hoặc dấu chấm thập phân.</small>'
+ if(type==='num')return '<label><input id="number" inputmode="decimal" placeholder="Nhập số" style="width:70%" oninput="change(this.value)"'+off+'> '+q.options[0]+'</label><small>Chỉ điền số, ví dụ 2,5 hoặc 2.5.</small>'
  if(parts(q)){
  const list=type==='tf'?['Đúng','Sai']:q.key.list
  return (type==='match'&&!s.end?'<div class="row">'+list.map((v,j)=>'<span class="note" draggable="true" ondragstart="event.dataTransfer.setData(\'text/plain\',\''+j+'\')">'+v+'</span>').join('')+'</div>':'')+
@@ -135,9 +201,15 @@ function choices(q,a){
  }).join('')
 }
 function dropChoice(e,j){e.preventDefault();let v=e.dataTransfer.getData('text/plain');if(/^[012]$/.test(v))change(+v,j)}
+function hint(){
+ const i=s.i
+ if(!s.h[i])s.before[i]=JSON.parse(JSON.stringify(s.a[i]??null))
+ s.h[i]=(s.h[i]||0)+1
+ render()
+}
 function solution(q){
  const k=q.key,answer={one:()=>q.options[k],many:()=>k.map(j=>'ABCD'[j]).join(', '),num:()=>k.replace('.',',')+' '+q.options[0],tf:()=>[...k].map(v=>v==='Đ'?'Đúng':'Sai').join(' · '),match:()=>k.a.map(i=>k.list[i]).join(' · ')}[kind(q)]()
- return '<hr><h3>'+(correct(s.i)?'Đúng':full(s.i)?'Chưa đúng':'Chưa trả lời đủ')+' · '+skills[q.k]+'</h3><small>'+['','Tái hiện','Suy luận','Tư duy bậc cao'][q.l]+' · '+(s.h[s.i]?'Đã mở '+s.h[s.i]+' gợi ý':'Không mở gợi ý')+'</small><p><b>Cần tìm và dữ kiện</b> — '+q.need+'</p><p>'+q.steps+'</p><div class="note"><b>Kết luận</b> · '+answer+'</div><p><b>Dễ nhầm</b> · '+q.trap+'</p>'
+ return '<hr><h3>'+(correct(s.i)?'Đúng':full(s.i)?'Chưa đúng':'Chưa trả lời đủ')+' · '+skills[q.k]+'</h3><small>'+['','Tái hiện','Suy luận','Tư duy bậc cao'][q.l]+' · '+(s.h[s.i]?'Đã mở '+s.h[s.i]+' gợi ý':'Không mở gợi ý')+'</small><p>'+q.steps+'</p><div class="note"><b>Kết luận</b> · '+answer+'</div><p><b>Dễ nhầm</b> · '+q.trap+'</p>'
 }
 function render(){
  save();overview();tick()
@@ -145,18 +217,21 @@ function render(){
  $('submit').textContent=s.end?'Kết quả':'Nộp bài'
  if($('source').dataset.n!==String(n)){
  $('source').dataset.n=n
- $('source').innerHTML='<strong>CHÙM '+(n+1)+' / 4　·　'+g[0]+'</strong><h1>'+g[1]+'</h1>'+g[2]+'<hr><small>Ngữ liệu dùng cho câu '+(5*n+1)+'–'+(5*n+5)+'</small>'
+ $('source').innerHTML='<strong>Bài '+(n+1)+' / 12　·　'+g[0]+'</strong><h1>'+g[1]+'</h1>'+g[2]+'<hr><small>Câu '+(5*n+1)+'–'+(5*n+5)+'</small>'
  }
  const focus=document.activeElement,idx=[...$('question').querySelectorAll('input,select')].indexOf(focus)
- $('question').innerHTML='<div class="row"><strong>Câu '+(i+1)+' / 20</strong>'+(s.end?'':'<button class="'+(s.flags[i]?'marked':'')+'" onclick="s.flags[s.i]=!s.flags[s.i];render()">'+(s.flags[i]?'⚑ Bỏ đánh dấu':'⚐ Đánh dấu')+'</button>')+'</div><p><small>'+({one:'Chọn một đáp án',many:'Chọn tất cả đáp án đúng',tf:'Chọn đúng hoặc sai cho từng ý',match:'Kéo thả hoặc chọn từ danh sách',num:'Điền số'})[kind(q)]+'</small></p><h2>'+q.title+'</h2>'+choices(q,s.a[i])+
- (s.end?solution(q):(h?'<div class="hint">1. '+q.h1+'</div>':'')+(h===2?'<div class="hint">2. '+q.h2+'</div>':'<p><button onclick="s.h[s.i]='+ (h+1)+';render()">Mở gợi ý '+(h+1)+'/2</button> <small>Có ghi nhận</small></p>'))+
- '<hr><div class="row"><button onclick="go(s.i-1)" '+(!i?'disabled':'')+'>← Trước</button><button class="primary" onclick="'+(i===19?'submitAction()':'go(s.i+1)')+'">'+(i===19?$('submit').textContent:'Câu tiếp →')+'</button></div>'
+ $('question').innerHTML='<div class="row"><strong>Câu '+(i+1)+' / 60</strong>'+(s.end?'':'<button class="'+(s.flags[i]?'marked':'')+'" onclick="s.flags[s.i]=!s.flags[s.i];render()">'+(s.flags[i]?'⚑ Bỏ đánh dấu':'⚐ Đánh dấu')+'</button>')+'</div><p><small>'+({one:'Chọn một đáp án',many:'Chọn tất cả đáp án đúng',tf:'Chọn đúng hoặc sai cho từng ý',match:'Kéo thả hoặc chọn từ danh sách',num:'Điền số'})[kind(q)]+'</small></p><h2>'+q.title+'</h2>'+choices(q,s.a[i])+
+ (s.end?solution(q):(h?'<div class="hint">1. '+q.h1+'</div>':'')+(h===2?'<div class="hint">2. '+q.h2+'</div>':'<p><button onclick="hint()">Mở gợi ý '+(h+1)+'/2</button> <small>Không trừ điểm</small></p>'))+
+ '<div><b>'+(s.end?'Ghi chú của em':'Em đã nghĩ thế nào?')+'</b><textarea id="reason" aria-label="Cách nghĩ của em" maxlength="1200" '+(s.end?'readonly':'')+' oninput="s.notes[s.i]=this.value;save()"></textarea></div>'+
+ '<hr><div class="row"><button onclick="go(s.i-1)" '+(!i?'disabled':'')+'>← Trước</button><button class="primary" onclick="'+(i===59?'submitAction()':'go(s.i+1)')+'">'+(i===59?$('submit').textContent:'Câu tiếp →')+'</button></div>'
+ $('reason').value=s.notes[i]||''
+ $('reason').placeholder=s.end?'Chưa ghi chú':'Không bắt buộc. Em có thể viết phép tính hoặc chỗ còn vướng.'
  if($('number'))$('number').value=s.a[i]||''
  if(idx>=0)$('question').querySelectorAll('input,select')[idx]?.focus({preventScroll:true})
 }
 function elapsed(){return s.start?Math.max(0,Math.floor(((s.end||Date.now())-s.start)/1000)):0}
 function fmt(t){return [Math.floor(t/60),t%60].map(n=>String(n).padStart(2,'0')).join(':')}
-function tick(){const t=1800-elapsed();$('clock').textContent=s.end?fmt(elapsed()):t>0?fmt(t):'Hết giờ +'+fmt(-t)}
+function tick(){const t=5400-elapsed();$('clock').textContent=s.end?fmt(elapsed()):t>0?fmt(t):'Hết giờ +'+fmt(-t)}
 setInterval(tick,1000)
 function confirmAction(msg,label,fn){
  $('message').textContent=msg;$('accept').textContent=label
@@ -165,7 +240,7 @@ function confirmAction(msg,label,fn){
 }
 function submitAction(){
  if(s.end)return window.scrollTo(0,0)
- confirmAction('Còn '+(20-count(full))+' câu trống hoặc chưa đủ ý và '+count(i=>s.flags[i])+' câu đánh dấu. Nộp xong sẽ khóa đáp án.','Nộp bài',()=>{s.end=Date.now();init()})
+ confirmAction('Còn '+(60-count(full))+' câu trống hoặc chưa đủ ý và '+count(i=>s.flags[i])+' câu đánh dấu. Nộp xong sẽ khóa đáp án.','Nộp bài',()=>{s.end=Date.now();init()})
 }
 $('submit').onclick=submitAction
 function reset(){confirmAction('Xóa kết quả và các câu trả lời của lượt này?','Làm lại',()=>{s=fresh();init()})}
@@ -180,15 +255,51 @@ function results(){
  ;['Vật lý','Hóa học','Sinh học'].forEach(x=>add(x,i=>groups[Math.floor(i/5)][0]===x))
  skills.forEach((x,k)=>add(x,i=>questions[i].k===k))
  const list=f=>questions.flatMap((q,i)=>f(i)?[i+1]:[]).join(', ')||'không có'
- const info='Chỉ mở mức 1 ở câu '+list(i=>s.h[i]===1)+'. Đã mở cả hai mức ở câu '+list(i=>s.h[i]===2)+'.'
- const missed='Câu sai hoặc chưa đủ ý gồm '+list(i=>!correct(i))+'.'
- const head='TSA mini · '+rows[0][1]+' đúng · Thời gian '+fmt(elapsed())
+ const info='Số câu đã mở gợi ý · '+count(i=>s.h[i]>0)
+ const missed=count(correct)===60?'':'Em có thể xem lại câu '+list(i=>!correct(i))+'.'
+ const head='Khoa học THPT · '+rows[0][1]+' đúng · Thời gian '+fmt(elapsed())
  const note='Tự làm và có gợi ý chỉ tính câu đã trả lời đủ. Các phân số là số đúng trên số câu từng nhóm. Cột trống gồm cả câu thiếu ý.'
  const caution='Kết quả chỉ gợi ý nội dung cần xem lại trong lượt này. Không quy đổi sang điểm TSA/IRT hay kết luận năng lực.'
  const cols='Nhóm|Đúng|Tự làm|Có gợi ý|Trống'
  report=[head,cols,...rows.map(r=>r.join(' | ')),note,info,missed,caution].join('\n')
- $('result').innerHTML='<article><h1>'+head+'</h1>'+table([cols,...rows.map(r=>r.join('|'))])+'<p><small>'+note+'</small></p><p>'+info+' '+missed+'</p><div class="note">'+caution+'</div><div class="row"><button class="primary" onclick="copyReport()">Sao chép kết quả gửi gia sư</button><button onclick="reset()">Làm lại</button></div><div id="copyStatus" role="status"></div></article>'
+ $('result').innerHTML='<article><h1>'+head+'</h1>'+table([cols,...rows.map(r=>r.join('|'))])+'<p><small>'+note+'</small></p><p>'+info+' '+missed+'</p><div class="note">'+caution+'</div><div class="row"><button class="primary" onclick="downloadResults()">Xuất kết quả (.txt)</button><button onclick="copyReport()">Sao chép tóm tắt</button><button onclick="reset()">Làm lại</button></div><div id="copyStatus" role="status"></div></article>'
 }
+function describe(q,a){
+ if(a==null||a==='')return 'Chưa trả lời'
+ const option=j=>'ABCD'[j]+'. '+q.options[j]
+ switch(kind(q)){
+ case 'one':return option(a)
+ case 'many':return a.length?a.map(option).join(' / '):'Chưa chọn'
+ case 'num':return a+' '+q.options[0]
+ default:return q.options.map((v,j)=>v+' → '+(a[j]==null?'Bỏ trống':kind(q)==='tf'?(a[j]==='Đ'?'Đúng':'Sai'):q.key.list[a[j]])).join(' | ')
+ }
+}
+function downloadResults(){
+ const lines=[report,'Thời điểm nộp '+new Date(s.end).toISOString(),'Thời gian tính cả lúc nghỉ. Ghi chú do học sinh viết, không chấm tự động.']
+ groups.forEach(([subject,name,html],n)=>{
+  const box=document.createElement('div')
+  box.innerHTML=html
+  box.querySelectorAll('svg,summary').forEach(el=>el.remove())
+  box.querySelectorAll('tr').forEach(row=>row.replaceWith('\n'+[...row.cells].map(c=>c.textContent).join(' | ')+'\n'))
+  lines.push('',subject+' — '+name+' · '+count(i=>Math.floor(i/5)===n&&correct(i))+'/5',box.textContent)
+  questions.slice(5*n,5*n+5).forEach((q,j)=>{
+   const i=n*5+j
+   lines.push('',(i+1)+'. '+q.title,skills[q.k]+' · '+(correct(i)?'Đúng':full(i)?'Sai':'Thiếu hoặc bỏ trống')+' · Gợi ý '+(s.h[i]||0)+'/2'+(s.flags[i]?' · Đã đánh dấu':''))
+   if(['one','many'].includes(kind(q)))lines.push(q.options.map((v,m)=>'ABCD'[m]+'. '+v).join(' | '))
+   if(s.h[i])lines.push('Trước gợi ý đầu tiên — '+describe(q,s.before[i]),q.h1,...(s.h[i]===2?[q.h2]:[]))
+   lines.push('Khi nộp — '+describe(q,s.a[i]),'Đáp án — '+describe(q,q.key.a??q.key),'Ghi chú — '+(s.notes[i]||'Không có'))
+  })
+ })
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob(['\uFEFF',lines.join('\r\n')],{type:'text/plain;charset=utf-8'}))
+ link.download='ket-qua-khoa-hoc-'+s.end+'.txt'
+ document.body.append(link)
+ link.click()
+ link.remove()
+ setTimeout(()=>URL.revokeObjectURL(link.href),60000)
+ $('copyStatus').textContent='Gửi tệp '+link.download+' cho gia sư qua Zalo hoặc email.'
+}
+
 async function copyReport(){
  try{await navigator.clipboard.writeText(report);$('copyStatus').textContent='Đã sao chép kết quả.'}
  catch{$('copyStatus').innerHTML='Chọn Sao chép trong trình đơn của thiết bị.<textarea readonly aria-label="Kết quả"></textarea>';let t=document.querySelector('textarea');t.value=report;t.select()}
@@ -198,7 +309,8 @@ function init(){
  document.querySelector('nav').hidden=!ready
  $('work').style.display=ready?'':'none'
  $('submit').hidden=!ready
- $('result').innerHTML=ready?'':'<article><strong>TSA MINI　 /　 BÀI LUYỆN 01</strong><h1>Tư duy khoa học</h1><p>20 câu trong 4 chùm · 30 phút đề xuất</p><p>Đọc câu hỏi trước để biết cần tìm gì. Nếu gặp chỗ khó, em có thể đánh dấu để quay lại hoặc mở từng gợi ý. Mỗi lần mở đều được ghi nhận và không bị trừ điểm.</p><div class="note">Hết giờ em vẫn có thể làm tiếp. Sau khi nộp, chọn từng số câu để xem lời giải.</div><button class="primary" onclick="s.start=Date.now();init()">Bắt đầu làm bài →</button></article>'
+ $('result').innerHTML=ready?'':'<article id="intro"><strong>60 câu · Khoảng 90 phút</strong><h1>Lý, Hóa, Sinh</h1><p>Mỗi môn có 20 câu. Em cứ làm từng nhóm 5 câu, bắt đầu với một cốc nước muối.</p><p>Thử tự trả lời trước. Nếu còn phân vân, em có thể ghi lại điều mình đang nghĩ rồi mở gợi ý. Nếu chưa học phần đó, cứ ghi “chưa học” và chuyển câu.</p><div class="note">Em có thể nghỉ giữa các nhóm. Trang lưu bài trên trình duyệt này. Đồng hồ vẫn chạy khi em nghỉ, hết giờ cũng không tự nộp.</div><p>Khi làm xong, bấm <b>Nộp bài</b> rồi <b>Xuất kết quả</b> để gửi tệp cho gia sư. Tệp có cả ghi chú và câu trả lời trước khi xem gợi ý.</p><button class="primary" onclick="s.start=Date.now();init()">Bắt đầu làm bài →</button></article>'
+ $('jump').open=!!s.end
  if(s.end)results()
  if(ready)render()
  else{save();tick();$('source').innerHTML=$('question').innerHTML='';delete $('source').dataset.n}
