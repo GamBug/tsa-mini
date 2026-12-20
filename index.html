@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TSA mini · Tư duy khoa học</title>
+<style>
+:root{--ink:#183438;--green:#096659;--line:#ceddd9;--mint:#def5ed;--paper:white;--gold:#fff1cd;--muted:#496366;--r:10px;--gap:16px}
+*{box-sizing:border-box}body{margin:0;background:#f2f7f6;color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+header,article,nav,footer,dialog{background:white;border:1px solid var(--line);border-radius:var(--r);padding:clamp(14px,2vw,26px)}
+header{position:sticky;top:0;z-index:2;border-radius:0;padding:10px 4%}
+main,header>div{max-width:1120px;margin:auto}main{padding:20px 10px}
+.row,header>div{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header b,time,strong,a,summary{color:var(--green)}time{font:bold 19px monospace}
+button,select,input,textarea{font:inherit;color:inherit;border:1px solid #829e99;border-radius:8px;background:white;padding:8px 12px;min-height:44px;max-width:100%}
+button,summary,label,select{cursor:pointer}button:hover,label:hover,.picked{background:var(--mint)}#map .picked{background:#b8e7d7;font-weight:bold}button:disabled{opacity:.46;cursor:default}
+.primary,.primary:hover{background:var(--green);color:white;border-color:var(--green)}:focus-visible{outline:3px solid #3876cb;outline-offset:2px}
+h1,h2,h3,p{margin:0 0 14px}h1{font-size:clamp(24px,4vw,34px);letter-spacing:-.03em}h2{font-size:22px;line-height:1.35}h3{font-size:18px}
+small,footer{color:var(--muted);font-size:14px}nav,article,footer{margin-bottom:var(--gap)}
+#map{display:grid;grid-template-columns:repeat(20,1fr);gap:5px;margin:10px 0}
+#map button{position:relative;padding:0;font-size:14px}#map [aria-current=true]{outline:2px solid var(--green);outline-offset:1px}
+.flag:after{content:"";position:absolute;right:1px;top:1px;border:6px solid #bd6405;border-bottom-color:transparent}
+article p{max-width:72ch}table{font-variant-numeric:tabular-nums}.grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);align-items:start}.grid>*{min-width:0}
+table{width:100%;border-collapse:collapse;font-size:.94rem;margin:12px 0}td,th{padding:8px 4px;text-align:center;border-bottom:1px solid var(--line)}th,.note{background:#eef6f4}
+label,.note,.hint,.drop{display:flex;align-items:center;gap:10px;padding:12px;border-radius:8px;margin:10px 0}
+label,.drop{border:1px solid var(--line)}input[type=radio],input[type=checkbox]{accent-color:var(--green);width:19px;height:19px;min-height:0;flex:none}
+.hint,.marked{background:var(--gold)}.note,.hint{display:block}.drop{flex-wrap:wrap;justify-content:space-between}
+svg{width:100%;max-width:480px;margin:auto;display:block}summary{padding:10px 0;font-weight:600}dialog{width:min(420px,92%)}dialog::backdrop{background:#18343866}
+textarea{width:100%;height:220px}#work,#question{scroll-margin-top:85px}hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+@media(max-width:1020px){#map{grid-template-columns:repeat(10,1fr)}}
+@media(max-width:800px){.grid{display:block}header{padding:7px 10px}}
+@media(max-width:540px){#map{grid-template-columns:repeat(5,1fr)}header b span{display:none}button{padding:8px}td,th{font-size:13px}nav{padding:10px}}
+</style>
+<header><div><b>TSA mini<span>　/　Tư duy khoa học</span></b><time id="clock">30:00</time><button id="submit" class="primary">Nộp bài</button></div></header>
+<main>
+<noscript>Hãy bật JavaScript để làm bài và xem lời giải.</noscript>
+<div id="result"></div>
+<nav><div class="row"><b id="progress"></b><small id="saved"></small></div><div id="map"></div>
+<small id="legend">Ô xanh là câu đã trả lời đủ • Cờ cam là câu đánh dấu • Viền đậm là câu đang xem</small></nav>
+<div class="grid" id="work"><article id="source"></article><article id="question"></article></div>
+<footer>Đề luyện tự biên soạn · 20 câu · 30 phút đề xuất · Số liệu mô phỏng cho bài tập.
+<details><summary>Tham khảo và cách chấm</summary>
+<p><a href="https://ts.hust.edu.vn/index.php/tin-tuc/gioi-thieu-ve-ky-thi-danh-gia-tu-duy-tsa" target="_blank" rel="noopener">Đại học Bách khoa Hà Nội · Giới thiệu kỳ thi TSA</a> — phần Khoa học/Giải quyết vấn đề kéo dài 60 phút, sử dụng dữ liệu, tóm tắt nghiên cứu và các quan điểm khác nhau. Ba mức gồm tái hiện, suy luận và tư duy bậc cao.</p>
+<p>Đối chiếu thêm Cẩm nang thi Đánh giá tư duy của ĐH Bách khoa Hà Nội, chương 3, ví dụ con lắc đơn (bản PDF ngoại tuyến). Bốn chùm trong bài do người soạn lựa chọn, không giả định tỷ lệ môn cố định.</p>
+Chọn một, chọn nhiều, đúng/sai, kéo thả (hoặc chọn trong danh sách) và điền số. Mỗi câu chỉ tính đúng khi đúng đủ mọi ý. Gợi ý không trừ điểm. Đồng hồ tiếp tục khi đóng trang và không tự nộp khi hết giờ. Tiến độ lưu trong trình duyệt nếu được phép.</details></footer>
+</main>
+<dialog id="modal"><p id="message"></p><div class="row"><button onclick="modal.close()">Quay lại</button><button id="accept" class="primary"></button></div></dialog>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+function table(rows){return '<table>'+rows.map((r,i)=>'<tr>'+r.split('|').map(v=>i?'<td>'+v+'</td>':'<th>'+v+'</th>').join('')+'</tr>').join('')+'</table>'}
+function graph(title,x,y,values,step,labels){
+const X=i=>46+i*280/(values.length-1),Y=v=>184-140*v/(step*4)
+return '<svg viewBox="0 0 356 244" role="img" aria-label="'+title+'"><text x="6" y="21">'+y+'</text>'+
+[0,1,2,3,4].map(i=>'<path stroke="#c4d6d3" d="M46 '+Y(i*step)+'h287"/><text text-anchor="end" x="39" y="'+(Y(i*step)+5)+'">'+i*step+'</text>').join('')+
+'<path stroke="#486663" fill="none" d="M46 44V184H333"/><polyline fill="none" stroke="#096659" stroke-width="3" points="'+values.map((v,i)=>X(i)+','+Y(v)).join(' ')+'"/>'+
+values.map((v,i)=>'<circle fill="#096659" r="5" cx="'+X(i)+'" cy="'+Y(v)+'"/><text text-anchor="middle" x="'+X(i)+'" y="205">'+labels[i]+'</text>').join('')+
+'<text x="335" text-anchor="end" y="235">'+x+'</text></svg><details><summary>Đọc số liệu dạng bảng</summary>'+table([x+'|'+y,...values.map((v,i)=>labels[i]+'|'+v)])+'</details>'
+}
+const groups=[
+['Hóa học','Một cốc nước muối','Một nhóm pha ba cốc bằng muối ăn tinh khiết và nước. Muối tan hết, không có chất nào thất thoát. Khối lượng tính bằng gam (g).'+table(['Cốc|Muối (g)|Nước (g)','A|4|96','B|6|144','C|6|94'])+'Nồng độ phần trăm cho biết số gam muối trong 100 g dung dịch. Dung dịch gồm cả nước và muối. Khi cô đặc ở đây, chỉ nước bay hơi.'],
+['Vật lý','Xe đạp trên đường thẳng','Một xe đạp đi theo một chiều. Cảm biến ghi tốc độ v theo thời gian t. Mỗi đoạn thẳng trên đồ thị mô tả đúng sự thay đổi giữa hai mốc.'+graph('Tốc độ xe theo thời gian, bảng số bên dưới','t (giây)','v (m/s)',[0,4,4,2,0],1,[0,2,4,6,8])+'m/s là mét mỗi giây. Khi tốc độ thay đổi đều, tốc độ trung bình trên đoạn đó bằng trung bình cộng của hai giá trị đầu và cuối.'],
+['Sinh học','Hạt đậu cần gì để nảy mầm?','Mỗi khay có 50 hạt đậu cùng lô, chia ngẫu nhiên, cùng ánh sáng và đủ không khí. Nhóm đếm hạt đã nhú rễ sau 72 giờ. Mỗi điều kiện mới thử một khay.'+table(['Khay|Giấy lót|Nhiệt độ|Số hạt nhú rễ','P|Ẩm|25 °C|40','Q|Khô|25 °C|2','R|Ẩm|15 °C|20','S|Khô|15 °C|1'])+'An cho rằng ở 15 °C, nhiều hạt chỉ nảy mầm chậm hơn và khay R sẽ bắt kịp P vào ngày thứ 7. Bình dự đoán đến ngày đó R vẫn ít hạt nhú rễ hơn P.'],
+['Hóa học','Khí thoát ra từ đá vôi','Cho canxi cacbonat tinh khiết (CaCO₃) vào dung dịch axit clohiđric (HCl). Khí CO₂ được thu kín, đo ở cùng nhiệt độ và áp suất. Bỏ qua khí hòa tan. Đồ thị là tổng thể tích khí đã thu ở bình I.'+graph('Thể tích CO₂ tích lũy theo thời gian','Thời gian (s)','Khí (mL)',[0,40,60,80,80],20,[0,10,20,30,40])+'s là giây, mL là mililít. Bình II dùng cùng khối lượng CaCO₃ nhưng nghiền nhỏ hơn, cùng lượng dung dịch axit và mọi điều kiện khác như bình I. Cả hai dùng axit dư, phản ứng hoàn toàn. Bình II thu được 60 mL sau 10 s.']
+]
+const skills=['Kiến thức nền','Trích xuất dữ kiện','Đọc đồ thị','Suy luận khoa học']
+const questions=[]
+function q(k,l,title,options,key,h1,h2,need,steps,trap){
+ questions.push({k,l,title,options:options.split('|'),key,h1,h2,need,steps,trap})
+}
+q(1,1,'Cốc nào chứa 144 g nước?','Cốc A|Cốc B|Cốc C|Cả B và C',1,'Tìm tên đại lượng trước khi tìm số.','Dò cột Nước rồi đọc ngược sang trái.','Cần ghép 144 g với tên cốc.','Cột nước lần lượt ghi 96, 144 và 94 g. Số thứ hai nằm trên hàng B.','B và C có cùng lượng muối nhưng khác lượng nước.')
+q(0,1,'Trong cốc A, chất nào là dung môi?','Muối ăn|Nước|Nước muối|Cả muối và nước',1,'Nhớ lại khi pha nước đường, chất nào làm đường tan?','Dung môi là chất dùng để hòa tan chất khác.','Cần phân biệt vai trò của hai chất trước khi trộn.','Nước hòa tan các hạt muối nên nước là dung môi. Muối là chất tan. Sản phẩm thu được gọi là dung dịch.','Tên của hỗn hợp không phải tên dung môi.')
+q(3,2,'Những nhận xét nào đúng về ba cốc ban đầu?','A và B có cùng nồng độ phần trăm.|C đậm đặc hơn B.|B và C có cùng khối lượng dung dịch.|Trộn A và B thu được dung dịch 8%.',[0,1],'Tính tổng khối lượng từng cốc, không kể vỏ.','Chia khối lượng muối cho tổng rồi nhân 100. Khi trộn, cộng riêng các khối lượng.','Cần so sánh số gam muối trên cùng 100 g dung dịch.','A có 4/100 = 4%. B có 6/150 = 4%. C có 6/100 = 6%. Vậy A ngang B, C cao hơn B. B nặng 150 g còn C chỉ 100 g. Trộn A và B có 10 g muối trong 250 g, vẫn là 4%.','Không cộng trực tiếp hai tỷ lệ phần trăm.')
+q(3,2,'Cần thêm bao nhiêu gam nước vào C để được dung dịch 4%?','g','50','Lượng muối có thay đổi khi rót thêm nước không?','Gọi tổng khối lượng mới là M. Khi đó 6/M = 0,04.','Tìm lượng nước thêm vào, biết C có 6 g muối và 94 g nước.','4% nghĩa là 4 phần trong 100 phần. Để 6 g chiếm 4%, tổng mới phải là 6 ÷ 0,04 = 150 g. Ban đầu có 6 + 94 = 100 g. Cần thêm 150 − 100 = 50 g nước.','150 g là khối lượng cuối, chưa phải lượng thêm.')
+q(3,3,'Lấy 50 g dung dịch B trộn với toàn bộ A rồi làm bay hơi 30 g nước. Nồng độ cuối là bao nhiêu phần trăm?','%','5','B đồng nhất nên phần lấy ra có cùng nồng độ với cả cốc.','Tính lượng muối trong một phần ba cốc B. Sau đó chỉ trừ phần nước mất khỏi tổng.','Cần tìm lượng muối và khối lượng dung dịch sau cô đặc.','B có 150 g nên lấy 50 g tức lấy một phần ba, mang theo 6 ÷ 3 = 2 g muối. Thêm A có 4 g muối, được 6 g trong 150 g. Sau bay hơi còn 120 g dung dịch. Tỷ lệ là 6 ÷ 120 × 100 = 5%.','Nước bay hơi nhưng 6 g muối vẫn còn nguyên.')
+q(2,1,'Ở giây thứ 6, tốc độ của xe bằng bao nhiêu?','0 m/s|2 m/s|4 m/s|6 m/s',1,'Thời gian nằm trên trục ngang.','Từ mốc 6 đi lên đường xanh rồi dóng sang trái.','Tìm độ cao của điểm ứng với t = 6 s.','Điểm này ở ngang vạch 2 trên trục tốc độ. Tức là ngay lúc đó xe có tốc độ 2 mét mỗi giây.','6 là thời gian, không phải tốc độ.')
+q(0,1,'Công thức nào tính quãng đường d khi xe chạy đều với tốc độ v trong khoảng thời gian Δt?','d = v × Δt|d = v ÷ Δt|d = Δt ÷ v|d = v + Δt',0,'Δt đọc là đen-ta t, nghĩa là thời gian đã trôi qua.','Ghép đơn vị m/s và s để còn lại mét.','Cần tìm số mét đi được khi mỗi giây xe đi cùng một quãng đường.','Nếu mỗi giây đi 4 m thì 3 giây đi 4 + 4 + 4 = 12 m. Tổng quát, nhân tốc độ với thời gian. Đơn vị (m/s) × s còn m.','Chia tốc độ cho thời gian cho đơn vị m/s², không phải mét.')
+q(2,2,'Ghép mỗi khoảng thời gian với trạng thái của xe.','0–2 s|2–4 s|4–8 s',{list:['Chạy đều','Chậm dần','Nhanh dần'],a:[2,0,1]},'Quan sát đường xanh theo chiều từ trái sang phải.','Đường nằm ngang ở phía trên số 0 nghĩa là tốc độ dương và không đổi.','Cần xem tốc độ tăng, giữ nguyên hay giảm.','Trong 2 s đầu, tốc độ từ 0 lên 4 m/s. Hai giây tiếp theo vẫn là 4 m/s. Từ giây 4 tới giây 8, tốc độ giảm từ 4 về 0.','Xe chỉ dừng ở tốc độ 0. Đường ngang ở mức 4 vẫn mô tả xe chạy.')
+q(2,2,'Xét từng nhận định về chuyển động của xe.','Ở giây thứ 3, xe chạy với tốc độ 4 m/s.|Từ giây 4 đến giây 6, tốc độ giảm 2 m/s.|Trong 2 giây cuối, xe đi được 4 m.','ĐĐS','Chia đồ thị ở các mốc 2, 4 và 6 giây.','Đoạn cuối dùng trung bình cộng của 2 và 0 rồi nhân thời gian.','Cần kiểm tra hai tốc độ và một quãng đường.','Giây 3 nằm trên đoạn ngang ở 4 m/s. Từ giây 4 đến 6, mức giảm là 4 − 2 = 2 m/s. Hai giây cuối có tốc độ trung bình (2 + 0) ÷ 2 = 1 m/s, nên xe chỉ đi 1 × 2 = 2 m.','Không dùng tốc độ đầu đoạn cho cả đoạn xe đang chậm dần.')
+q(3,3,'Tốc độ trung bình của xe trong cả 8 giây là bao nhiêu m/s?','m/s','2.5','Tốc độ trung bình bằng tổng quãng đường chia tổng thời gian.','Chia thành ba đoạn kéo dài 2, 2 và 4 giây. Tính số mét từng đoạn trước.','Cần biết tổng số mét xe đi trong 8 s.','Đoạn đầu có tốc độ trung bình (0 + 4) ÷ 2 = 2 m/s, đi 4 m. Đoạn chạy đều đi 4 × 2 = 8 m. Đoạn cuối có tốc độ trung bình (4 + 0) ÷ 2 = 2 m/s, đi 2 × 4 = 8 m. Tổng là 20 m. Chia 8 s được 2,5 m/s.','Ba đoạn dài ngắn khác nhau nên không lấy trung bình cộng ba tốc độ.')
+q(1,1,'Sau 72 giờ, khay nào có 20 hạt đã nhú rễ?','P|Q|R|S',2,'Tìm cột đếm hạt, bỏ qua cột nhiệt độ.','Tìm số 20 rồi đọc tên khay cùng hàng.','Cần xác định khay theo số hạt đã nhú rễ.','Bốn khay P, Q, R, S lần lượt có 40, 2, 20 và 1 hạt nhú rễ. Giá trị 20 ứng với R.','50 là số hạt gieo ban đầu ở mỗi khay.')
+q(0,1,'Khi hạt chưa có lá xanh, quá trình nào trực tiếp giải phóng năng lượng từ chất dự trữ để cung cấp cho tế bào?','Quang hợp|Thoát hơi nước|Hấp thụ khoáng|Hô hấp tế bào',3,'Hạt đậu đã có sẵn thức ăn dự trữ.','Tìm quá trình phân giải chất hữu cơ để tế bào có năng lượng sử dụng.','Cần xác định cách hạt sử dụng kho chất hữu cơ bên trong.','Khi hạt hút nước, hoạt động trao đổi chất tăng lên. Hô hấp tế bào phân giải chất hữu cơ và chuyển một phần năng lượng sang ATP, phân tử cung cấp năng lượng cho hoạt động của tế bào.','Quang hợp dùng ánh sáng để tổng hợp chất hữu cơ. Nó không phải quá trình lấy năng lượng từ kho dự trữ.')
+q(1,2,'Tỷ lệ hạt đã nhú rễ ở khay R sau 72 giờ là bao nhiêu phần trăm?','%','40','Mẫu số là số hạt ban đầu trong riêng khay R.','Lấy số hạt đã nhú rễ chia số hạt gieo rồi nhân 100.','Cần hai số ở hai nơi khác nhau trong ngữ liệu.','Đoạn mở đầu cho biết mỗi khay có 50 hạt. Hàng R ghi 20 hạt đã nhú rễ. Vậy 20/50 = 0,4, tức 40 trên 100 hay 40%.','20 là số hạt, chỉ là 20% nếu ban đầu có 100 hạt.')
+q(3,2,'Những cặp khay nào giúp khảo sát riêng ảnh hưởng của nhiệt độ khi giữ nguyên tình trạng giấy lót?','P và Q|P và R|Q và S|P và S',[1,2],'Trong mỗi cặp chỉ một yếu tố được thay đổi.','Chia khay thành nhóm giấy ẩm và nhóm giấy khô trước.','Tìm hai khay khác nhiệt độ nhưng cùng độ ẩm giấy trong mỗi cặp.','P và R đều ẩm, lần lượt ở 25 và 15 °C. Q và S đều khô, cũng ở hai nhiệt độ đó. P và Q chỉ khác độ ẩm. P và S khác cả hai yếu tố.','Nếu đổi hai yếu tố cùng lúc, khó biết yếu tố nào tạo ra chênh lệch.')
+q(3,3,'Đánh giá các nhận định về dự đoán của An và Bình.','Kết quả 72 giờ đủ để bác bỏ An.|Nên tiếp tục giữ nguyên điều kiện và đếm tổng số hạt đã nhú rễ ở P, R vào ngày 7.|Nếu ngày 7 P và R cùng đạt 45 hạt, kết quả ủng hộ dự đoán của An trong lần thử này.','SĐĐ','So sánh thời điểm đã quan sát với thời điểm hai bạn dự đoán.','Bắt kịp nghĩa là bằng nhau tại mốc cuối. Hãy xét cả hai khay tại cùng thời điểm.','Cần biết dữ liệu nào phân biệt được hai dự đoán.','72 giờ mới là 3 ngày. R ít hơn lúc này vẫn có thể bắt kịp sau 4 ngày nữa. Theo dõi tiếp cả hai khay đến ngày 7 mới kiểm tra đúng dự đoán. Nếu cùng đạt 45, hai số bằng nhau, phù hợp với An.','Một lần thử chưa đủ để khẳng định quy luật cho mọi lô hạt. Nên lặp lại với nhiều khay.')
+q(1,1,'Sau 10 giây, bình II đã thu được bao nhiêu khí?','20 mL|40 mL|60 mL|80 mL',2,'Kiểm tra tên bình được biểu diễn trên đồ thị.','Đọc câu cuối của ngữ liệu.','Cần thể tích của bình II tại 10 s.','Đường xanh mô tả bình I. Câu cuối cho biết bình II thu được 60 mL sau 10 s.','40 mL cũng ứng với 10 s nhưng thuộc bình I.')
+q(0,1,'Phương trình có dạng CaCO₃ + x HCl → CaCl₂ + CO₂ + H₂O. Hệ số x bằng bao nhiêu?','1|2|3|4',1,'Số nguyên tử của mỗi nguyên tố phải bằng nhau ở hai vế.','Đếm nguyên tử clo (Cl) trong CaCl₂ rồi so với một HCl.','Cần số phân tử HCl để cân bằng phương trình.','Một CaCl₂ có 2 nguyên tử Cl. Mỗi HCl có 1 Cl nên cần 2 HCl. Hai nguyên tử H cũng vừa đủ tạo một H₂O. Hai vế đều có 1 Ca, 1 C và 3 O.','Hệ số đứng trước nhân cả công thức. Đừng sửa chỉ số nhỏ trong công thức chất.')
+q(2,2,'Trong khoảng từ giây 10 đến giây 30, bình I thu thêm bao nhiêu mL khí?','mL','40','Đường biểu diễn lượng cộng dồn từ đầu.','Lấy số đọc lúc kết thúc trừ số đọc lúc bắt đầu khoảng xét.','Cần phần tăng thêm trong 20 giây này.','Ở 30 s đã thu 80 mL. Ở 10 s đã có 40 mL. Phần mới thu là 80 − 40 = 40 mL.','80 mL gồm cả khí đã có từ trước giây thứ 10.')
+q(2,2,'Ghép mỗi khoảng với tốc độ thu khí trung bình của bình I.','0–10 s|10–20 s|30–40 s',{list:['0 mL/s','2 mL/s','4 mL/s'],a:[2,1,0]},'mL/s là số mililít thu thêm trong một giây tính trung bình.','Từng khoảng dài 10 s. Tính mức tăng thể tích rồi chia 10.','Tìm mức tăng mỗi giây, không dùng tổng thể tích làm tốc độ.','Đoạn đầu tăng 40 − 0 = 40 mL, chia 10 được 4 mL/s. Đoạn tiếp tăng 60 − 40 = 20 mL, được 2 mL/s. Đoạn cuối tăng 80 − 80 = 0 mL, được 0 mL/s.','Đường ngang ở 80 mL nghĩa là vẫn có khí trong dụng cụ nhưng không thu thêm.')
+q(3,3,'Kết luận nào có đủ căn cứ khi so sánh hai bình?','Trong 10 s đầu, tốc độ thu khí trung bình ở II gấp 1,5 lần ở I.|Bình II sẽ thu tổng cộng 120 mL khi phản ứng hết.|Hai bình thu cùng tổng thể tích khí khi phản ứng hết.|Bình II chắc chắn kết thúc đúng ở giây 20.',[0,2],'Tách hai câu hỏi nhỏ. Khí thoát nhanh đến đâu? Có bao nhiêu chất để tạo khí?','So sánh lượng khí cùng 10 s. Sau đó xét khối lượng đá và chất nào còn dư.','Cần phân biệt tốc độ ban đầu với tổng sản phẩm cuối.','Trong 10 s đầu, II đạt 60 ÷ 10 = 6 mL/s, I đạt 40 ÷ 10 = 4 mL/s. Tỷ số là 6/4 = 1,5. Nghiền nhỏ làm tăng diện tích tiếp xúc nhưng không tăng lượng CaCO₃. Axit dư nghĩa là có nhiều hơn lượng cần thiết. Cùng lượng đá phản ứng hết nên tạo cùng lượng CO₂, cùng thể tích ở điều kiện đo đã cho.','Không nhân tổng khí với 1,5. Chỉ một mốc của II cũng không cho biết thời điểm kết thúc vì tốc độ có thể thay đổi.')
+const storage='tsa-mini-science-v1',fresh=()=>({i:0,a:{},h:{},flags:{},start:0,end:0})
+let s=fresh()
+try{s=JSON.parse(localStorage.getItem(storage))||s}catch{}
+function save(){
+ try{localStorage.setItem(storage,JSON.stringify(s));$('saved').textContent='Đã lưu trên thiết bị'}
+ catch{$('saved').textContent='Không lưu được. Hãy giữ trang mở.'}
+}
+const kind=q=>typeof q.key==='number'?'one':Array.isArray(q.key)?'many':typeof q.key==='object'?'match':q.key.includes('Đ')?'tf':'num'
+const parts=q=>['match','tf'].includes(kind(q))
+const full=i=>{
+ const a=s.a[i],q=questions[i]
+ if(parts(q))return q.options.every((_,j)=>a?.[j]!=null)
+ if(kind(q)==='many')return !!a?.length
+ return a!=null&&String(a).trim()!==''
+}
+function correct(i){
+ const q=questions[i],a=s.a[i]
+ if(!full(i))return false
+ if(kind(q)==='num')return /^\d+(?:[.,]\d+)?$/.test(a.trim())&&Number(a.trim().replace(',','.'))===Number(q.key)
+ return JSON.stringify(a)===JSON.stringify(kind(q)==='match'?q.key.a:kind(q)==='tf'?[...q.key]:q.key)
+}
+const count=f=>questions.filter((q,i)=>f(i,q)).length
+function overview(){
+ $("legend").textContent=s.end?"✓ Đúng · × Sai hoặc thiếu ý · Cờ cam là câu đã đánh dấu":"Ô xanh là câu đã trả lời đủ • Cờ cam là câu đánh dấu • Viền đậm là câu đang xem"
+ $('progress').textContent=s.end?'Xem lại từng câu':count(full)+'/20 câu đã trả lời'
+ $('map').innerHTML=questions.map((q,i)=>'<button aria-label="Câu '+(i+1)+(s.flags[i]?', đánh dấu':'')+'" aria-current="'+(s.i===i)+'" class="'+(s.flags[i]?'flag ':'')+(s.end?(correct(i)?'picked':'marked'):full(i)?'picked':'')+'" onclick="go('+i+')">'+(i+1)+(s.end?(correct(i)?'✓':'×'):'')+'</button>').join('')
+}
+function go(i){const same=Math.floor(s.i/5)===Math.floor(i/5);s.i=i;render();$(same&&innerWidth<=800?"question":"work").scrollIntoView()}
+function change(v,j){
+ if(s.end)return
+ const i=s.i,q=questions[i],a=s.a[i]||[]
+ if(kind(q)==='many')s.a[i]=a.includes(v)?a.filter(x=>x!==v):[...a,v].sort()
+ else if(parts(q)){a[j]=v;s.a[i]=a}
+ else s.a[i]=v
+ if(kind(q)==='num'){save();overview()}else render()
+}
+function choices(q,a){
+ const type=kind(q),off=s.end?' disabled':''
+ if(type==='num')return '<label><input id="number" inputmode="decimal" placeholder="Nhập số" style="width:70%" oninput="change(this.value)"'+off+'> '+q.options[0]+'</label><small>Chỉ nhập số. Có thể dùng dấu phẩy hoặc dấu chấm thập phân.</small>'
+ if(parts(q)){
+ const list=type==='tf'?['Đúng','Sai']:q.key.list
+ return (type==='match'&&!s.end?'<div class="row">'+list.map((v,j)=>'<span class="note" draggable="true" ondragstart="event.dataTransfer.setData(\'text/plain\',\''+j+'\')">'+v+'</span>').join('')+'</div>':'')+
+ q.options.map((v,j)=>'<div class="drop" '+(type==='match'?'ondragover="event.preventDefault()" ondrop="dropChoice(event,'+j+')"':'')+'>'+v+'<select aria-label="Ý '+(j+1)+'" onchange="change(this.value===\'\'?null:'+(type==='tf'?'this.value':'+this.value')+','+j+')"'+off+'><option value="">Chọn…</option>'+list.map((x,n)=>{let val=type==='tf'?x[0]:n;return '<option value="'+val+'" '+(a?.[j]===val?'selected':'')+'>'+x+'</option>'}).join('')+'</select></div>').join('')
+ }
+ return q.options.map((v,j)=>{
+ const on=type==='one'?a===j:a?.includes(j)
+ return '<label class="'+(on?'picked':'')+'"><input name="answer" type="'+(type==='one'?'radio':'checkbox')+'" onchange="change('+j+')" '+(on?'checked':'')+off+'><b>'+'ABCD'[j]+'</b> '+v+'</label>'
+ }).join('')
+}
+function dropChoice(e,j){e.preventDefault();let v=e.dataTransfer.getData('text/plain');if(/^[012]$/.test(v))change(+v,j)}
+function solution(q){
+ const k=q.key,answer={one:()=>q.options[k],many:()=>k.map(j=>'ABCD'[j]).join(', '),num:()=>k.replace('.',',')+' '+q.options[0],tf:()=>[...k].map(v=>v==='Đ'?'Đúng':'Sai').join(' · '),match:()=>k.a.map(i=>k.list[i]).join(' · ')}[kind(q)]()
+ return '<hr><h3>'+(correct(s.i)?'Đúng':full(s.i)?'Chưa đúng':'Chưa trả lời đủ')+' · '+skills[q.k]+'</h3><small>'+['','Tái hiện','Suy luận','Tư duy bậc cao'][q.l]+' · '+(s.h[s.i]?'Đã mở '+s.h[s.i]+' gợi ý':'Không mở gợi ý')+'</small><p><b>Cần tìm và dữ kiện</b> — '+q.need+'</p><p>'+q.steps+'</p><div class="note"><b>Kết luận</b> · '+answer+'</div><p><b>Dễ nhầm</b> · '+q.trap+'</p>'
+}
+function render(){
+ save();overview();tick()
+ const i=s.i,q=questions[i],n=Math.floor(i/5),g=groups[n],h=s.h[i]||0
+ $('submit').textContent=s.end?'Kết quả':'Nộp bài'
+ if($('source').dataset.n!==String(n)){
+ $('source').dataset.n=n
+ $('source').innerHTML='<strong>CHÙM '+(n+1)+' / 4　·　'+g[0]+'</strong><h1>'+g[1]+'</h1>'+g[2]+'<hr><small>Ngữ liệu dùng cho câu '+(5*n+1)+'–'+(5*n+5)+'</small>'
+ }
+ const focus=document.activeElement,idx=[...$('question').querySelectorAll('input,select')].indexOf(focus)
+ $('question').innerHTML='<div class="row"><strong>Câu '+(i+1)+' / 20</strong>'+(s.end?'':'<button class="'+(s.flags[i]?'marked':'')+'" onclick="s.flags[s.i]=!s.flags[s.i];render()">'+(s.flags[i]?'⚑ Bỏ đánh dấu':'⚐ Đánh dấu')+'</button>')+'</div><p><small>'+({one:'Chọn một đáp án',many:'Chọn tất cả đáp án đúng',tf:'Chọn đúng hoặc sai cho từng ý',match:'Kéo thả hoặc chọn từ danh sách',num:'Điền số'})[kind(q)]+'</small></p><h2>'+q.title+'</h2>'+choices(q,s.a[i])+
+ (s.end?solution(q):(h?'<div class="hint">1. '+q.h1+'</div>':'')+(h===2?'<div class="hint">2. '+q.h2+'</div>':'<p><button onclick="s.h[s.i]='+ (h+1)+';render()">Mở gợi ý '+(h+1)+'/2</button> <small>Có ghi nhận</small></p>'))+
+ '<hr><div class="row"><button onclick="go(s.i-1)" '+(!i?'disabled':'')+'>← Trước</button><button class="primary" onclick="'+(i===19?'submitAction()':'go(s.i+1)')+'">'+(i===19?$('submit').textContent:'Câu tiếp →')+'</button></div>'
+ if($('number'))$('number').value=s.a[i]||''
+ if(idx>=0)$('question').querySelectorAll('input,select')[idx]?.focus({preventScroll:true})
+}
+function elapsed(){return s.start?Math.max(0,Math.floor(((s.end||Date.now())-s.start)/1000)):0}
+function fmt(t){return [Math.floor(t/60),t%60].map(n=>String(n).padStart(2,'0')).join(':')}
+function tick(){const t=1800-elapsed();$('clock').textContent=s.end?fmt(elapsed()):t>0?fmt(t):'Hết giờ +'+fmt(-t)}
+setInterval(tick,1000)
+function confirmAction(msg,label,fn){
+ $('message').textContent=msg;$('accept').textContent=label
+ $('accept').onclick=()=>{$('modal').close();fn()}
+ $('modal').showModal()
+}
+function submitAction(){
+ if(s.end)return window.scrollTo(0,0)
+ confirmAction('Còn '+(20-count(full))+' câu trống hoặc chưa đủ ý và '+count(i=>s.flags[i])+' câu đánh dấu. Nộp xong sẽ khóa đáp án.','Nộp bài',()=>{s.end=Date.now();init()})
+}
+$('submit').onclick=submitAction
+function reset(){confirmAction('Xóa kết quả và các câu trả lời của lượt này?','Làm lại',()=>{s=fresh();init()})}
+let report=''
+function results(){
+ const rows=[]
+ function add(name,filter){
+ const ratio=f=>count(i=>filter(i)&&f(i)&&correct(i))+'/'+count(i=>filter(i)&&f(i))
+ rows.push([name,ratio(()=>true),ratio(i=>full(i)&&!s.h[i]),ratio(i=>full(i)&&s.h[i]),count(i=>filter(i)&&!full(i))])
+ }
+ add('Toàn bài',()=>true)
+ ;['Vật lý','Hóa học','Sinh học'].forEach(x=>add(x,i=>groups[Math.floor(i/5)][0]===x))
+ skills.forEach((x,k)=>add(x,i=>questions[i].k===k))
+ const list=f=>questions.flatMap((q,i)=>f(i)?[i+1]:[]).join(', ')||'không có'
+ const info='Chỉ mở mức 1 ở câu '+list(i=>s.h[i]===1)+'. Đã mở cả hai mức ở câu '+list(i=>s.h[i]===2)+'.'
+ const missed='Câu sai hoặc chưa đủ ý gồm '+list(i=>!correct(i))+'.'
+ const head='TSA mini · '+rows[0][1]+' đúng · Thời gian '+fmt(elapsed())
+ const note='Tự làm và có gợi ý chỉ tính câu đã trả lời đủ. Các phân số là số đúng trên số câu từng nhóm. Cột trống gồm cả câu thiếu ý.'
+ const caution='Kết quả chỉ gợi ý nội dung cần xem lại trong lượt này. Không quy đổi sang điểm TSA/IRT hay kết luận năng lực.'
+ const cols='Nhóm|Đúng|Tự làm|Có gợi ý|Trống'
+ report=[head,cols,...rows.map(r=>r.join(' | ')),note,info,missed,caution].join('\n')
+ $('result').innerHTML='<article><h1>'+head+'</h1>'+table([cols,...rows.map(r=>r.join('|'))])+'<p><small>'+note+'</small></p><p>'+info+' '+missed+'</p><div class="note">'+caution+'</div><div class="row"><button class="primary" onclick="copyReport()">Sao chép kết quả gửi gia sư</button><button onclick="reset()">Làm lại</button></div><div id="copyStatus" role="status"></div></article>'
+}
+async function copyReport(){
+ try{await navigator.clipboard.writeText(report);$('copyStatus').textContent='Đã sao chép kết quả.'}
+ catch{$('copyStatus').innerHTML='Chọn Sao chép trong trình đơn của thiết bị.<textarea readonly aria-label="Kết quả"></textarea>';let t=document.querySelector('textarea');t.value=report;t.select()}
+}
+function init(){
+ const ready=!!s.start
+ document.querySelector('nav').hidden=!ready
+ $('work').style.display=ready?'':'none'
+ $('submit').hidden=!ready
+ $('result').innerHTML=ready?'':'<article><strong>TSA MINI　 /　 BÀI LUYỆN 01</strong><h1>Tư duy khoa học</h1><p>20 câu trong 4 chùm · 30 phút đề xuất</p><p>Đọc câu hỏi trước để biết cần tìm gì. Nếu gặp chỗ khó, em có thể đánh dấu để quay lại hoặc mở từng gợi ý. Mỗi lần mở đều được ghi nhận và không bị trừ điểm.</p><div class="note">Hết giờ em vẫn có thể làm tiếp. Sau khi nộp, chọn từng số câu để xem lời giải.</div><button class="primary" onclick="s.start=Date.now();init()">Bắt đầu làm bài →</button></article>'
+ if(s.end)results()
+ if(ready)render()
+ else{save();tick();$('source').innerHTML=$('question').innerHTML='';delete $('source').dataset.n}
+ window.scrollTo(0,0)
+}
+init()
+</script></html>
